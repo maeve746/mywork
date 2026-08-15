@@ -56,8 +56,6 @@
     --text-base--line-height: calc(1.5 / 1);
     --text-lg: 1.125rem;
     --text-lg--line-height: calc(1.75 / 1.125);
-    --text-3xl: 1.875rem;
-    --text-3xl--line-height: calc(2.25 / 1.875);
     --text-4xl: 2.25rem;
     --text-4xl--line-height: calc(2.5 / 2.25);
     --text-5xl: 3rem;
@@ -70,6 +68,7 @@
     --radius-md: 0.375rem;
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
     --blur-xl: 24px;
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -352,9 +351,6 @@
   .h-36 {
     height: calc(var(--spacing) * 36);
   }
-  .h-full {
-    height: 100%;
-  }
   .min-h-40 {
     min-height: calc(var(--spacing) * 40);
   }
@@ -403,8 +399,8 @@
   .max-w-6xl {
     max-width: var(--container-6xl);
   }
-  .max-w-\[680px\] {
-    max-width: 680px;
+  .max-w-\[760px\] {
+    max-width: 760px;
   }
   .min-w-0 {
     min-width: 0px;
@@ -483,6 +479,9 @@
   .rounded {
     border-radius: 0.25rem;
   }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
   .rounded-full {
     border-radius: calc(infinity * 1px);
   }
@@ -503,9 +502,9 @@
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
   }
-  .border-dotted {
-    --tw-border-style: dotted;
-    border-style: dotted;
+  .border-dashed {
+    --tw-border-style: dashed;
+    border-style: dashed;
   }
   .border-white\/10 {
     border-color: color-mix(in srgb, #fff 10%, transparent);
@@ -573,14 +572,37 @@
       background-color: color-mix(in oklab, var(--color-zinc-950) 90%, transparent);
     }
   }
+  .bg-gradient-to-t {
+    --tw-gradient-position: to top in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
   .bg-\[linear-gradient\(rgba\(255\,255\,255\,0\.04\)_1px\,transparent_1px\)\,linear-gradient\(90deg\,rgba\(255\,255\,255\,0\.04\)_1px\,transparent_1px\)\] {
     background-image: linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px);
   }
-  .bg-\[radial-gradient\(circle_at_34\%_22\%\,rgba\(34\,211\,238\,0\.28\)\,transparent_32\%\)\,linear-gradient\(135deg\,\#18181b\,\#050505\)\] {
-    background-image: radial-gradient(circle at 34% 22%,rgba(34,211,238,0.28),transparent 32%),linear-gradient(135deg,#18181b,#050505);
+  .from-black\/25 {
+    --tw-gradient-from: color-mix(in srgb, #000 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-from: color-mix(in oklab, var(--color-black) 25%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .via-transparent {
+    --tw-gradient-via: transparent;
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+  .to-white\/5 {
+    --tw-gradient-to: color-mix(in srgb, #fff 5%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-to: color-mix(in oklab, var(--color-white) 5%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
   .bg-\[size\:28px_28px\] {
     background-size: 28px 28px;
+  }
+  .object-cover {
+    object-fit: cover;
   }
   .p-4 {
     padding: calc(var(--spacing) * 4);
@@ -621,6 +643,9 @@
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
   }
+  .py-5 {
+    padding-block: calc(var(--spacing) * 5);
+  }
   .py-16 {
     padding-block: calc(var(--spacing) * 16);
   }
@@ -638,10 +663,6 @@
   }
   .align-middle {
     vertical-align: middle;
-  }
-  .text-3xl {
-    font-size: var(--text-3xl);
-    line-height: var(--tw-leading, var(--text-3xl--line-height));
   }
   .text-4xl {
     font-size: var(--text-4xl);
@@ -830,6 +851,15 @@
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
+  .transition-colors {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .duration-300 {
+    --tw-duration: 300ms;
+    transition-duration: 300ms;
+  }
   @media (hover: hover) {
     .group-hover\:text-zinc-300:is(:where(.group):hover *) {
       color: var(--color-zinc-300);
@@ -927,6 +957,9 @@
     .sm\:w-28 {
       width: calc(var(--spacing) * 28);
     }
+    .sm\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .sm\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -944,6 +977,9 @@
     }
     .sm\:px-8 {
       padding-inline: calc(var(--spacing) * 8);
+    }
+    .sm\:py-8 {
+      padding-block: calc(var(--spacing) * 8);
     }
     .sm\:pt-14 {
       padding-top: calc(var(--spacing) * 14);
@@ -984,38 +1020,206 @@ a {
   position: fixed;
   inset: 0;
   z-index: -10;
-  background: linear-gradient(rgba(255, 255, 255, 0.034) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.034) 1px, transparent 1px),
-    #070707;
-  background-size: 96px 72px;
+  background: #070707;
 }
 .site-background::before {
   position: absolute;
   inset: 0;
   content: "";
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-  background-size: 18px 18px;
-  opacity: 0.14;
-  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.78) 56%, transparent 100%);
+  background: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.14) 0,
+      rgba(255, 255, 255, 0.14) 1px,
+      transparent 1px,
+      transparent 190px
+    ),
+    linear-gradient(90deg, transparent calc(50% - 420px), rgba(255, 255, 255, 0.2) calc(50% - 420px), rgba(255, 255, 255, 0.2) calc(50% - 419px), transparent calc(50% - 419px)),
+    linear-gradient(90deg, transparent calc(50% + 419px), rgba(255, 255, 255, 0.2) calc(50% + 419px), rgba(255, 255, 255, 0.2) calc(50% + 420px), transparent calc(50% + 420px));
+  mask-image: repeating-linear-gradient(
+    to bottom,
+    #000 0,
+    #000 6px,
+    transparent 6px,
+    transparent 11px
+  );
 }
 .site-background::after {
   position: absolute;
   inset: 0;
   content: "";
-  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.075), transparent 28%),
-    linear-gradient(to bottom, transparent 0%, rgba(7, 7, 7, 0.72) 78%, #070707 100%);
+  background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.14) 0,
+      rgba(255, 255, 255, 0.14) 1px,
+      transparent 1px,
+      transparent 320px
+    ),
+    linear-gradient(to bottom, transparent 118px, rgba(255, 255, 255, 0.18) 118px, rgba(255, 255, 255, 0.18) 119px, transparent 119px),
+    linear-gradient(to bottom, transparent 650px, rgba(255, 255, 255, 0.16) 650px, rgba(255, 255, 255, 0.16) 651px, transparent 651px);
+  mask-image: repeating-linear-gradient(
+    90deg,
+    #000 0,
+    #000 6px,
+    transparent 6px,
+    transparent 11px
+  );
+}
+.content-rails {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: -8;
+  width: min(840px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.content-rails::before,
+.content-rails::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  content: "";
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.22) 0,
+    rgba(255, 255, 255, 0.22) 6px,
+    transparent 6px,
+    transparent 11px
+  );
+}
+.content-rails::before {
+  left: 0;
+}
+.content-rails::after {
+  right: 0;
 }
 .mono {
   font-family: "SF Mono", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, "Liberation Mono", "Courier New", monospace;
 }
 .dotted-divider {
-  border-top: 1px dotted rgba(161, 161, 170, 0.34);
+  border-top: 1px dashed rgba(161, 161, 170, 0.34);
 }
 .thin-card {
-  border: 1px solid rgba(82, 82, 91, 0.52);
+  border: 1px dashed rgba(82, 82, 91, 0.56);
   background: rgba(12, 12, 13, 0.82);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+.portfolio-frame {
+  border: 1px dashed rgba(161, 161, 170, 0.34);
+  background: rgba(7, 7, 7, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+.light-theme {
+  color: #18181b;
+}
+.light-theme .site-background {
+  background: #f4f4ef;
+}
+.light-theme .site-background::before {
+  background: repeating-linear-gradient(
+      90deg,
+      rgba(24, 24, 27, 0.18) 0,
+      rgba(24, 24, 27, 0.18) 1px,
+      transparent 1px,
+      transparent 190px
+    ),
+    linear-gradient(90deg, transparent calc(50% - 420px), rgba(24, 24, 27, 0.28) calc(50% - 420px), rgba(24, 24, 27, 0.28) calc(50% - 419px), transparent calc(50% - 419px)),
+    linear-gradient(90deg, transparent calc(50% + 419px), rgba(24, 24, 27, 0.28) calc(50% + 419px), rgba(24, 24, 27, 0.28) calc(50% + 420px), transparent calc(50% + 420px));
+}
+.light-theme .site-background::after {
+  background: repeating-linear-gradient(
+      to bottom,
+      rgba(24, 24, 27, 0.18) 0,
+      rgba(24, 24, 27, 0.18) 1px,
+      transparent 1px,
+      transparent 320px
+    ),
+    linear-gradient(to bottom, transparent 118px, rgba(24, 24, 27, 0.26) 118px, rgba(24, 24, 27, 0.26) 119px, transparent 119px),
+    linear-gradient(to bottom, transparent 650px, rgba(24, 24, 27, 0.22) 650px, rgba(24, 24, 27, 0.22) 651px, transparent 651px);
+}
+.light-theme .content-rails::before,
+.light-theme .content-rails::after {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(24, 24, 27, 0.32) 0,
+    rgba(24, 24, 27, 0.32) 6px,
+    transparent 6px,
+    transparent 11px
+  );
+}
+.light-theme .thin-card {
+  border-color: rgba(161, 161, 170, 0.48);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    0 18px 60px rgba(24, 24, 27, 0.06);
+}
+.light-theme .portfolio-frame {
+  border-color: rgba(82, 82, 91, 0.28);
+  background: rgba(255, 255, 255, 0.52);
+}
+.light-theme .dotted-divider {
+  border-top-color: rgba(82, 82, 91, 0.3);
+}
+.light-theme .text-white,
+.light-theme .text-zinc-50,
+.light-theme .text-zinc-100 {
+  color: #18181b;
+}
+.light-theme .text-zinc-300,
+.light-theme .text-zinc-400 {
+  color: #52525b;
+}
+.light-theme .text-zinc-500,
+.light-theme .text-zinc-600,
+.light-theme .text-zinc-700 {
+  color: #71717a;
+}
+.light-theme .bg-black,
+.light-theme .bg-zinc-950,
+.light-theme .bg-zinc-950\/90,
+.light-theme .bg-zinc-950\/80,
+.light-theme .bg-zinc-950\/72,
+.light-theme .bg-zinc-900,
+.light-theme .bg-zinc-900\/80 {
+  background-color: rgba(255, 255, 255, 0.82);
+}
+.light-theme .bg-white\/\[0\.03\] {
+  background-color: rgba(255, 255, 255, 0.72);
+}
+.light-theme .hover\:bg-white\/10:hover,
+.light-theme .hover\:bg-white\/\[0\.07\]:hover,
+.light-theme .hover\:bg-zinc-900:hover,
+.light-theme .hover\:bg-zinc-900\/80:hover {
+  background-color: rgba(24, 24, 27, 0.06);
+}
+.light-theme .border-zinc-700,
+.light-theme .border-zinc-800,
+.light-theme .border-white\/10 {
+  border-color: rgba(161, 161, 170, 0.52);
+}
+.light-theme .border-white\/\[0\.10\],
+.light-theme .border-white\/15 {
+  border-color: rgba(161, 161, 170, 0.5);
+}
+.light-theme .border-b.border-zinc-800 {
+  border-bottom-color: rgba(161, 161, 170, 0.42);
+}
+.light-theme .shadow-black\/50 {
+  box-shadow: 0 18px 52px rgba(24, 24, 27, 0.14);
+}
+.light-theme .shadow-\[0_0_36px_rgba\(34\,211\,238\,0\.32\)\] {
+  box-shadow: 0 0 34px rgba(8, 145, 178, 0.18);
+}
+.light-theme .bg-\[radial-gradient\(circle_at_34\%_22\%\,rgba\(34\,211\,238\,0\.28\)\,transparent_32\%\)\,linear-gradient\(135deg\,\#18181b\,\#050505\)\] {
+  background: radial-gradient(circle at 34% 22%, rgba(34, 211, 238, 0.2), transparent 32%),
+    linear-gradient(135deg, #f4f4f5, #d4d4d8);
+}
+.light-theme .bg-\[linear-gradient\(rgba\(255\,255\,255\,0\.04\)_1px\,transparent_1px\)\,linear-gradient\(90deg\,rgba\(255\,255\,255\,0\.04\)_1px\,transparent_1px\)\] {
+  background-image: linear-gradient(rgba(24, 24, 27, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24, 24, 27, 0.07) 1px, transparent 1px);
 }
 @property --tw-translate-x {
   syntax: "*";
@@ -1041,6 +1245,48 @@ a {
   syntax: "*";
   inherits: false;
   initial-value: solid;
+}
+@property --tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
 }
 @property --tw-leading {
   syntax: "*";
@@ -1208,6 +1454,10 @@ a {
   syntax: "*";
   inherits: false;
 }
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
@@ -1216,6 +1466,15 @@ a {
       --tw-translate-z: 0;
       --tw-space-y-reverse: 0;
       --tw-border-style: solid;
+      --tw-gradient-position: initial;
+      --tw-gradient-from: #0000;
+      --tw-gradient-via: #0000;
+      --tw-gradient-to: #0000;
+      --tw-gradient-stops: initial;
+      --tw-gradient-via-stops: initial;
+      --tw-gradient-from-position: 0%;
+      --tw-gradient-via-position: 50%;
+      --tw-gradient-to-position: 100%;
       --tw-leading: initial;
       --tw-font-weight: initial;
       --tw-tracking: initial;
@@ -1255,6 +1514,7 @@ a {
       --tw-backdrop-opacity: initial;
       --tw-backdrop-saturate: initial;
       --tw-backdrop-sepia: initial;
+      --tw-duration: initial;
     }
   }
 }
